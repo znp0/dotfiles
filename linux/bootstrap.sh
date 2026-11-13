@@ -49,6 +49,7 @@ fi
 
 bash "$SCRIPT_DIR/_scripts/setup/install-packages.sh"
 bash "$SCRIPT_DIR/_scripts/setup/link-configs.sh"
+bash "$SCRIPT_DIR/_scripts/setup/configure-onlyoffice.sh"
 bash "$SCRIPT_DIR/_scripts/setup/install-commands.sh"
 
 if [[ $INSTALL_LAPTOP_POWER == true ]]; then
