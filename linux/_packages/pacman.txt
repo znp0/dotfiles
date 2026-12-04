@@ -25,6 +25,7 @@ nwg-look
 obs-studio
 onlyoffice-bin
 opencode
+protonplus
 protonup-qt
 telegram-desktop
 vesktop
@@ -32,10 +33,12 @@ zed
 zen-browser-bin
 
 # Tools
+arch-audit
 bat
 btop
 cliphist
 docker
+docker-buildx
 docker-compose
 fzf
 github-cli
