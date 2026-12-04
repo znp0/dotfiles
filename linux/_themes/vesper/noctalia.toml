@@ -100,7 +100,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = false
@@ -125,7 +125,7 @@ widget_order = [ "lockscreen-login-box@DP-1", "lockscreen-login-box@eDP-1" ]
     type = "login_box"
 
         [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
-        background_color = "surface_variant"
+        background_color = "surface_container"
         background_opacity = 0.88
         background_radius = 12.0
         center_password_text = true
@@ -233,13 +233,6 @@ enabled = false
 [widget.audio_visualizer]
 centered = false
 mirrored = false
-
-[widget.bar]
-show_idle_on_horizontal = false
-type = "noctalia/timer:bar"
-
-[widget.bar_2]
-type = "salemsayed/codexbar-meter:bar"
 
 [widget.battery]
 show_label = false

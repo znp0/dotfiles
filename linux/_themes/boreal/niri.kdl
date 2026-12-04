@@ -7,7 +7,7 @@ layout {
 
   border {
     on
-    width 3
+    width 2
     active-color "#bfc8ce"
     inactive-color "#293236"
   }
