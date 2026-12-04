@@ -36,6 +36,14 @@ window-rule {
 }
 
 window-rule {
+  match title="Little Zen$"
+
+  open-floating true
+  default-column-width { fixed 1080; }
+  default-window-height { fixed 920; }
+}
+
+window-rule {
   match app-id="org.gnome.NautilusPreviewer"
 
   open-floating true
@@ -55,11 +63,19 @@ window-rule {
 
   open-floating true
   open-focused false
+  default-floating-position x=10 y=10 relative-to="bottom-right"
 }
 
-// window-rule {
-//   match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
-//
-//   default-floating-position x=10 y=10 relative-to="bottom-right"
-//   open-focused false
-// }
+window-rule {
+  match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+
+  default-floating-position x=10 y=10 relative-to="bottom-right"
+  open-focused false
+}
+
+// Make the Telegram media viewer open in windowed mode.
+window-rule {
+  match app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
+
+  open-fullscreen false
+}

@@ -24,8 +24,6 @@ binds {
   Super+Q           { spawn-sh "xpeek ocr"; }
   Super+W           { spawn-sh "xpeek ocr --provider google"; }
   Super+Shift+W     { spawn-sh "xpeek ocr --no-persistent --provider google"; }
-  Super+Tab         { spawn-sh "gamescopectl screenshot \"/home/zen/Projects/xpeek/samples-raw/$(date +%Y%m%d-%H%M%S-%N).png\""; }
-  Super+B           { spawn-sh "region=$(/home/zen/Projects/xpeek/.venv/bin/python -c \"from xpeek.region_state import load_region; print(load_region().as_geometry())\") && grim -g \"$region\" \"/home/zen/Projects/xpeek/samples-raw/$(date +%Y%m%d-%H%M%S-%N).png\""; }
 
   // ─── Media Controls ───
   XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "noctalia msg volume-up 2"; }
@@ -60,6 +58,11 @@ binds {
   Mod+Ctrl+J { move-column-to-workspace-down; }
   Mod+Ctrl+K { move-column-to-workspace-up; }
   Mod+Ctrl+L { move-column-right; }
+
+  Mod+Ctrl+Left { move-column-left; }
+  Mod+Ctrl+Down { move-window-down; }
+  Mod+Ctrl+Up { move-window-up; }
+  Mod+Ctrl+Right { move-column-right; }
 
   Mod+Home      { focus-column-first; }
   Mod+End       { focus-column-last; }
