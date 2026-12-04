@@ -40,3 +40,6 @@ export WINEPREFIX="$XDG_DATA_HOME/wine"
 
 export WAKATIME_HOME="$XDG_CONFIG_HOME/wakatime"
 
+# Enable notebook preview in Zed editor
+export LOCAL_NOTEBOOK_DEV=1
+
