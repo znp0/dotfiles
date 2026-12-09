@@ -6,6 +6,51 @@ _proj() {
   _files -W "$HOME/Projects" -/
 }
 
+_dot() {
+  if (( CURRENT == 2 )); then
+    local -a scripts
+    scripts=("${(@f)$(dot --list)}")
+    _describe 'script' scripts
+  else
+    _files
+  fi
+}
+
+dot() {
+  emulate -L zsh
+  # Resolve this config's real location, including when sourced via ~/.config/zsh.
+  local scripts_dir="${${(%):-%x}:A:h}/../../_scripts/commands"
+  local script_name=${1:-} script_path
+  local -a scripts
+  for script_path in "$scripts_dir"/*(N-.); do
+    [[ -x $script_path ]] && scripts+=("${script_path:t}")
+  done
+
+  case "$script_name" in
+    ''|-h|--help)
+      print -rl -- 'Usage: dot <script> [arguments...]' 'Available scripts:'
+      for script_name in "${scripts[@]}"; do
+        print -r -- "  $script_name"
+      done
+      return 0
+      ;;
+    --list)
+      for script_name in "${scripts[@]}"; do
+        print -r -- "$script_name"
+      done
+      return 0
+      ;;
+  esac
+
+  if [[ $script_name == */* || $script_name == .* || ! -f $scripts_dir/$script_name || ! -x $scripts_dir/$script_name ]]; then
+    print -rlu2 -- "Error: Unknown script: $script_name" 'Run dot to list available scripts.'
+    return 127
+  fi
+
+  shift
+  "$scripts_dir/$script_name" "$@"
+}
+
 conf() {
   nvim "$XDG_CONFIG_HOME/$1"
 }
@@ -24,6 +69,7 @@ proj() {
 
 compdef _conf conf
 compdef _proj proj
+compdef _dot dot
 
 check-updates() {
     echo "==> Checking official repository updates (pacman)..."

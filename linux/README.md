@@ -6,19 +6,18 @@ For more details, see `_docs/dual-boot/CachyOS_Windows.md`.
 
 ## Bootstrap
 
-Run bootstrap as your normal user for package installation, config deployment, command installation, and login-shell setup. Individual steps use `sudo` when needed.
+Run bootstrap as your normal user for package installation, config deployment, and login-shell setup. Individual steps use `sudo` when needed.
 
 ```bash
 linux/bootstrap.sh
 ```
 
-You can rerun any step independently, without installing packages or changing your login shell when you only want to update configs or commands:
+You can rerun any step independently, without installing packages or changing your login shell when you only want to update configs:
 
 ```bash
 linux/_scripts/setup/install-packages.sh
 linux/_scripts/setup/link-configs.sh
 linux/_scripts/setup/configure-onlyoffice.sh
-linux/_scripts/setup/install-commands.sh
 linux/_scripts/setup/setup-shell.sh
 ```
 
@@ -44,15 +43,29 @@ sudo bash linux/_scripts/laptop-power/install.sh --host zen
 
 Directories without a leading `_` contain application configurations. Supporting files are grouped in:
 
-- `_bin/`: executable commands you use day to day, installed individually as symlinks in `~/.local/bin` without the `.sh` extension.
+- `_scripts/commands/`: executable scripts you run with `dot <script> [arguments...]`.
 - `_scripts/setup/`: setup steps and their shared `_deploy.sh` helper. The leading `_` marks a helper that is sourced, rather than run directly.
 - `_scripts/laptop-power/`: the power service helper and installer.
 - `_hosts/`: device-specific configuration, selected explicitly with `--host`.
 - `_packages/`: package lists and external installation commands.
-- `_themes/`: theme bundles selected by `set-theme`.
+- `_themes/`: theme bundles selected by `dot set-theme`.
 - `_fonts/`: bundled font files.
 
-Run `linux/_scripts/setup/install-commands.sh` after adding a command to `_bin/`. It backs up conflicting command names and preserves other files in `~/.local/bin`. The Zsh config already includes that directory in `PATH`. Other shells and desktop sessions need it on their own `PATH` as well.
+`dot` is a Zsh function in `zsh/home/functions.zsh`, loaded by `.zshrc`. It resolves the scripts directory relative to that config, so the repository can live anywhere. No command installation or additional `PATH` entry is needed. Open a new terminal after deploying the Zsh config, or reload the functions:
+
+```zsh
+source "$ZDOTDIR/functions.zsh"
+```
+
+Run `dot` to list scripts, or `dot <script> [arguments...]` to run one from any directory. Zsh completes script names with `dot <Tab>`. New executable files in `_scripts/commands/` are discovered automatically; no reinstall is needed. For example:
+
+```bash
+dot
+dot set-theme boreal
+dot codex-unscope-sessions
+```
+
+The function takes precedence over Graphviz's command of the same name; use `command dot` for Graphviz.
 
 ## Laptop power
 
@@ -95,13 +108,13 @@ PCI removal detaches the GPU and may interrupt applications or displays using it
 
 ## Set theme
 
-After command installation, run `set-theme <theme_name>` from any directory to recreate the symbolic links for theme configs:
+In Zsh, run `dot set-theme <theme_name>` from any directory to recreate the symbolic links for theme configs:
 
 ```bash
-set-theme boreal
+dot set-theme boreal
 ```
 
-You can also run `linux/_bin/set-theme boreal` directly from the repository. The command resolves its installed symlink to locate the theme bundles.
+You can also run `linux/_scripts/commands/set-theme boreal` directly from the repository.
 
 When a theme includes a Noctalia config, switching (or reapplying) it backs up and clears **all GUI overrides**, so settings from the previous theme do not carry over. It replaces `settings.toml` with an empty file so Noctalia's file watcher also clears cached overrides; deleting the file alone leaves those cached values active. Noctalia reloads when running; otherwise, the config is prepared for its next launch. Later GUI changes can create new overrides. Empty override files
 are not backed up again.
