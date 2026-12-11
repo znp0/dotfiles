@@ -1,1 +1,1 @@
-../../../../../linux/_themes/dev/boreal/nvim.lua
+../../../../../linux/_themes/dev/everforest-void/nvim.lua
