@@ -17,11 +17,15 @@ return {
   renderer = {
     root_folder_label = false,
     highlight_git = true,
-    indent_markers = { enable = true },
+    indent_markers = { enable = false },
     icons = {
+      -- Keep two spaces before icons, without drawing folder chevrons.
+      show = { folder_arrow = true, git = false },
       glyphs = {
         default = "󰈚",
         folder = {
+          arrow_closed = " ",
+          arrow_open = " ",
           default = "",
           empty = "",
           empty_open = "",

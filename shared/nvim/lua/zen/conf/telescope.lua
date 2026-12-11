@@ -24,6 +24,7 @@ return {
       find_command = {
         "fd",
         "--type", "f",
+        "--follow",
         "--hidden",
         "--no-ignore",
         "--exclude", ".git",

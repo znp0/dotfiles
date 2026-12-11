@@ -50,7 +50,8 @@ opt.undolevels = 1000      -- max undo steps
 opt.number = true         -- show line numbers
 opt.relativenumber = true -- relative line numbers
 opt.cursorline = true     -- highlight current line
-opt.cursorlineopt = "number"
+opt.cursorlineopt = "both" -- highlight the line and its number
+opt.guicursor:append "a:Cursor/lCursor" -- use theme cursor colors in every mode
 opt.linebreak = true      -- wrap lines at word boundaries
 opt.scrolloff = 10        -- keep 10 lines above/below cursor
 opt.sidescrolloff = 10    -- keep 10 columns beside cursor

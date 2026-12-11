@@ -19,6 +19,9 @@ M.base46 = {
   hl_override = {
     Comment = { italic = true },
     ["@comment"] = { italic = true },
+    -- A right-side tree uses the neighboring window's separator highlight.
+    WinSeparator = { fg = "black", bg = "black" },
+    NvimTreeWinSeparator = { fg = "darker_black", bg = "darker_black" },
   },
 }
 
