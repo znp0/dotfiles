@@ -45,6 +45,7 @@ github-cli
 grim
 ncdu
 plymouth
+python
 ripgrep
 slurp
 starship

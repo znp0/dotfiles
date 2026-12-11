@@ -14,7 +14,7 @@ local sep_l = separators["left"]
 local sep_r = separators["right"]
 
 M.base46 = {
-  theme = "everforest-void",
+  theme = require "zen.conf.theme",
 
   hl_override = {
     Comment = { italic = true },

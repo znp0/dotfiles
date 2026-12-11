@@ -3,6 +3,7 @@
 #
 # src|dst|method
 linux/kitty||
+linux/bat||
 linux/btop||
 linux/keyd||
 linux/mangohud|~/.config/MangoHud|
@@ -15,3 +16,4 @@ linux/sushi/plugins-1/onlyoffice-convert.mjs|~/.local/share/sushi/plugins-1/only
 linux/zsh/etc|/etc/zsh|copy
 linux/zsh/home|~/.config/zsh|
 shared/nvim||
+shared/zed||

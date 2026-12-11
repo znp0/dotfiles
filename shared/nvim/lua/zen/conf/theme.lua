@@ -1,0 +1,1 @@
+../../../../../linux/_themes/dev/boreal/nvim.lua

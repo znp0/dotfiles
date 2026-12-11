@@ -13,7 +13,7 @@ If you need help or want to chat, message me at my Discord [server](https://disc
 
 Within `linux/`, application configuration directories have plain names.
 Supporting directories use a leading `_`: `_scripts/commands` for everyday scripts, `_scripts/setup` for
-setup, `_packages` for package lists, `_themes` for theme bundles, `_fonts`
+setup, `_packages` for package lists, `_themes/dev` and `_themes/desktop` for independent theme bundles, `_fonts`
 for fonts, and `_hosts` for device-specific settings. The Zsh function `dot` runs
 everyday scripts from any directory. See the [Linux setup instructions](./linux/README.md).
 
