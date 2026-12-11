@@ -28,6 +28,15 @@ window-rule {
   }
 }
 
+window-rule {
+  match app-id="zen"
+  
+  background-effect {
+    blur true
+    xray false
+  }
+}
+
 recent-windows {
   highlight {
     active-color "#bfc8ce"
