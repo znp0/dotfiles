@@ -25,6 +25,18 @@ linux/_scripts/setup/setup-shell.sh
 
 `link-configs.sh` reads `apps.txt`, validates all entries, and skips existing symlinks that already point to the right source. Conflicting destinations are moved into timestamped `<destination>.dotfiles-backup.*` directories alongside the destination; the backup path is printed. Copy and merge operations prepare the replacement before backing up the original. Merge preserves unrelated files and skips configs whose supplied files already match. System destinations, including `/var/lib/noctalia-greeter`, are deployed with `sudo`.
 
+Use `dot sync-config` from any directory to run the same deployment. Pass app names to sync only those apps, or a source path from `apps.txt` to select a single entry. An app name such as `zsh` selects all its entries. Unknown names stop the command before any configs change.
+
+```bash
+dot sync-config bat           # Install just the bat config.
+dot sync-config kitty zed     # Sync selected apps.
+dot sync-config linux/zsh/home # Sync one manifest entry.
+dot sync-config --list        # List available apps.
+dot sync-config              # Sync all configs.
+```
+
+The setup script accepts the same arguments, for example `bash linux/_scripts/setup/link-configs.sh bat`.
+
 To restore a deployment backup, move the current destination aside and move its original entry out of the printed backup directory. Use `sudo` for system paths.
 
 To also install this laptop's CPU cap and automatic AC/battery GPU and display settings, explicitly select its host profile:
@@ -61,6 +73,7 @@ Run `dot` to list scripts, or `dot <script> [arguments...]` to run one from any 
 
 ```bash
 dot
+dot sync-config bat
 dot set-theme dev everforest-void
 dot set-theme desktop boreal
 dot codex-unscope-sessions

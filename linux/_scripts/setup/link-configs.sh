@@ -7,15 +7,34 @@ DOTFILES_ROOT="$(realpath -- "$SCRIPT_DIR/../../..")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 source "$SCRIPT_DIR/_deploy.sh"
 
-if [[ $# -ne 0 ]]; then
-    echo "Usage: $0" >&2
-    exit 2
+usage() {
+    echo "Usage: dot sync-config [app_or_source_path ...]"
+    echo "       dot sync-config --list"
+    echo "Without arguments, deploys all configs in linux/apps.txt."
+    echo "Examples: dot sync-config bat; dot sync-config kitty zed; dot sync-config linux/zsh/home"
+}
+
+LIST_ONLY=false
+if [[ $# -eq 1 ]]; then
+    case "$1" in
+        -h|--help) usage; exit 0 ;;
+        --list) LIST_ONLY=true; shift ;;
+    esac
 fi
+for selector in "$@"; do
+    if [[ -z $selector || $selector == -* ]]; then
+        usage >&2
+        exit 2
+    fi
+done
 
 # Validate every entry before deploying any config.
-sources=() destinations=() methods=()
+sources=() destinations=() methods=() entries=() app_names=()
 while IFS='|' read -r source_path destination method extra || [[ -n $source_path ]]; do
     [[ $source_path =~ ^[[:space:]]*(#|$) ]] && continue
+    entry=$source_path
+    app_name=${source_path#*/}
+    app_name=${app_name%%/*}
     method=${method:-symlink}
     source_path="$DOTFILES_ROOT/$source_path"
     if [[ ! -e $source_path || -n $extra ]]; then
@@ -61,9 +80,35 @@ while IFS='|' read -r source_path destination method extra || [[ -n $source_path
         fi
     done
     sources+=("$source_path") destinations+=("$destination") methods+=("$method")
+    entries+=("$entry") app_names+=("$app_name")
 done < "$SCRIPT_DIR/../../apps.txt"
 
-for index in "${!sources[@]}"; do
+if [[ $LIST_ONLY == true ]]; then
+    printf '%s\n' "${app_names[@]}" | sort -u
+    exit 0
+fi
+
+# Resolve every selector before deploying, so a typo cannot cause a partial sync.
+selected=()
+if [[ $# -eq 0 ]]; then
+    selected=("${!sources[@]}")
+else
+    for selector in "$@"; do
+        matched=false
+        for index in "${!sources[@]}"; do
+            if [[ $selector == "${app_names[index]}" || $selector == "${entries[index]}" ]]; then
+                selected[index]=$index
+                matched=true
+            fi
+        done
+        if [[ $matched == false ]]; then
+            echo "Error: Unknown config '$selector'. Run dot sync-config --list to list apps." >&2
+            exit 2
+        fi
+    done
+fi
+
+for index in "${selected[@]}"; do
     destination=${destinations[index]}
     DEPLOY_PRIVILEGED=false
     case "$destination" in
