@@ -10,7 +10,7 @@
   "agent": {
     "button": false,
     "terminal_init_command": "",
-    "notify_when_agent_waiting": "never",
+    "notify_when_agent_waiting": "always",
     "default_model": {
       "enable_thinking": true,
       "provider": "openrouter",
@@ -65,6 +65,7 @@
   },
   "window_decorations": "server",
   "title_bar": {
+    "show": "never",
     "show_branch_status_icon": false,
     "show_project_items": true,
     "show_branch_name": true,
