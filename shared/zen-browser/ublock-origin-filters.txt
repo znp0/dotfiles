@@ -1,0 +1,3 @@
+/^https?:\/\/animehay\d+\.[^/]+\/themes\/js_ob\/ads\.js(?:[?#].*)?$/$script
+/^animehay\d+\./##.ah-ad-slot__in
+/^animehay\d+\./##.wp-cinema-close
