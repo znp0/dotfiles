@@ -1,7 +1,10 @@
 # Zed configuration
 
-On Linux, deploy with `linux/_scripts/setup/link-configs.sh` so Zed uses this
-directory and its bundled custom themes. Existing local configs are backed up.
+On Linux, run `dot sync-config zed` to link only `settings.json`, `tasks.json`,
+and `keymap.json` into `~/.config/zed/`. Existing conflicting files are backed up.
+The Zed config directory remains a normal directory; themes, snippets, rules,
+and other local files are managed separately. Custom theme definitions stored
+in this repository are not installed by the sync command.
 
 `dot set-theme dev <name>` changes only the top-level `theme` preference in
 `settings.json`, preserving JSONC comments, formatting and other settings. Zed

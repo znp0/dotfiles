@@ -16,4 +16,6 @@ linux/sushi/plugins-1/onlyoffice-convert.mjs|~/.local/share/sushi/plugins-1/only
 linux/zsh/etc|/etc/zsh|copy
 linux/zsh/home|~/.config/zsh|
 shared/nvim||
-shared/zed||
+shared/zed/settings.json|~/.config/zed/settings.json|
+shared/zed/keymap.json|~/.config/zed/keymap.json|
+shared/zed/tasks.json|~/.config/zed/tasks.json|

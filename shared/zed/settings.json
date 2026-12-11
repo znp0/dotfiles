@@ -10,7 +10,7 @@
   "agent": {
     "button": false,
     "terminal_init_command": "",
-    "notify_when_agent_waiting": "all_screens",
+    "notify_when_agent_waiting": "never",
     "default_model": {
       "enable_thinking": true,
       "provider": "openrouter",
