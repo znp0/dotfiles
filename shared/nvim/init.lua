@@ -18,6 +18,8 @@ local lazy_config = require "zen.conf.lazy"
 require("lazy").setup("zen.plugins", lazy_config)
 
 -- Load theme
+-- Rebuild cached highlights so local theme changes apply on startup.
+require("base46").compile()
 dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 

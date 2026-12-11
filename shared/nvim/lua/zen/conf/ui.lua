@@ -14,19 +14,11 @@ local sep_l = separators["left"]
 local sep_r = separators["right"]
 
 M.base46 = {
-  theme = "everforest",
+  theme = "everforest-void",
 
   hl_override = {
     Comment = { italic = true },
     ["@comment"] = { italic = true },
-  },
-
-  changed_themes = {
-    everforest = {
-      base_16 = {
-        base00 = "#101010",
-      },
-    },
   },
 }
 
