@@ -16,7 +16,7 @@ _zplugin_load() {
 zplugin-update() {
   local dir
   for dir in "${ZPLUGINDIR}"/*/; do
-    echo "Updating ${dir:t}..."
+    echo "==> Updating ${dir:t}..."
     git -C "$dir" pull --ff-only
   done
 }
