@@ -1,5 +1,6 @@
 local c = {
   bg = "#101010",
+  panel_bg = "#171717",
   fg = "#e9e0cd",
   surface = "#272e33",
   border = "#374145",
@@ -51,7 +52,7 @@ local M = {
     teal = c.aqua,
     orange = c.orange,
     cyan = c.aqua,
-    statusline_bg = "#171717",
+    statusline_bg = c.panel_bg,
     lightbg = c.surface,
     pmenu_bg = c.green_bg,
     folder_bg = c.green,
@@ -112,6 +113,7 @@ local M = {
       VisualNOS = { fg = "NONE", bg = c.selection },
       WarningMsg = { fg = c.yellow },
       Whitespace = { fg = c.invisible },
+      WinSeparator = { fg = c.bg, bg = c.bg },
     },
 
     syntax = {
@@ -224,9 +226,13 @@ local M = {
       NvimTreeCursorLine = { bg = c.green_bg },
       NvimTreeGitDirty = { fg = c.blue },
       NvimTreeGitNew = { fg = c.green },
+      NvimTreeWinSeparator = { fg = c.bg, bg = c.bg },
     },
 
     telescope = {
+      TelescopeNormal = { bg = c.panel_bg },
+      TelescopeBorder = { fg = c.panel_bg, bg = c.panel_bg },
+      TelescopeResultsTitle = { fg = c.panel_bg, bg = c.panel_bg },
       TelescopeSelection = { fg = c.fg, bg = c.green_bg },
       TelescopeMatching = { fg = c.blue, bg = c.highlight },
       TelescopeResultsDiffChange = { fg = c.blue },
