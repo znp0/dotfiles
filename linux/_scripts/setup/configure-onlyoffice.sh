@@ -9,6 +9,7 @@ fi
 
 config_dir="${XDG_CONFIG_HOME:-$HOME/.config}/onlyoffice"
 config_file="$config_dir/DesktopEditors.conf"
+
 mkdir -p -- "$config_dir"
 temp_file=$(mktemp -- "$config_dir/.DesktopEditors.conf.XXXXXX")
 trap 'rm -f -- "$temp_file"' EXIT
@@ -26,15 +27,19 @@ awk '
             print "titlebar=system"
             written = 1
         }
+
         in_general = ($0 ~ /^\[General\][[:space:]]*$/)
         if (in_general) found_general = 1
     }
+
     in_general && /^[[:space:]]*titlebar[[:space:]]*=/ {
         if (!written) print "titlebar=system"
         written = 1
         next
     }
+
     { print }
+
     END {
         if (!found_general) print "[General]"
         if (!written) print "titlebar=system"

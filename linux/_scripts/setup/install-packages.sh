@@ -24,6 +24,7 @@ for manifest in pacman aur external manual; do
         exit 1
     fi
 done
+
 mapfile -t pacman_packages < <(read_packages "$PACKAGE_DIR/pacman.txt")
 mapfile -t aur_packages < <(read_packages "$PACKAGE_DIR/aur.txt")
 
@@ -39,9 +40,11 @@ fi
 
 while IFS= read -r command_line || [[ -n $command_line ]]; do
     [[ $command_line =~ ^[[:space:]]*(#|$) ]] && continue
+
     (
         work_dir=$(mktemp -d)
         trap 'rm -rf -- "$work_dir"' EXIT
+
         cd -- "$work_dir"
         bash -o pipefail -c "$command_line"
     )

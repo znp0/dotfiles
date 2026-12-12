@@ -104,6 +104,7 @@ def read_entries(manifest):
 
         if method not in ("symlink", "copy", "merge"):
             raise ValueError(f"{label} has an unknown deployment method: {method!r}")
+
         if "files" not in app:
             entries.append((source, destination, method))
             continue

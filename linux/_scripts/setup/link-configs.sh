@@ -5,6 +5,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 DOTFILES_ROOT="$(realpath -- "$SCRIPT_DIR/../../..")"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
 source "$SCRIPT_DIR/_deploy.sh"
 
 usage() {
@@ -21,6 +22,7 @@ if [[ $# -eq 1 ]]; then
         --list) LIST_ONLY=true; shift ;;
     esac
 fi
+
 for selector in "$@"; do
     if [[ -z $selector || $selector == -* ]]; then
         usage >&2
@@ -31,8 +33,10 @@ done
 # Validate every entry before deploying any config.
 manifest_entries=$(python3 "$SCRIPT_DIR/_read-configs.py" "$SCRIPT_DIR/../../configs.toml")
 sources=() destinations=() methods=() entries=() app_names=()
+
 while IFS='|' read -r source_path destination method extra || [[ -n $source_path ]]; do
     [[ $source_path =~ ^[[:space:]]*(#|$) ]] && continue
+
     entry=$source_path
     app_name=${source_path#*/}
     app_name=${app_name%%/*}
@@ -43,21 +47,25 @@ while IFS='|' read -r source_path destination method extra || [[ -n $source_path
         exit 1
     fi
     source_path=$(realpath -- "$source_path")
+
     if [[ -z $destination ]]; then
         destination="$CONFIG_HOME/$(basename -- "$source_path")"
     elif [[ $destination == '~/'* ]]; then
         destination="$HOME/${destination:2}"
     fi
+
     if [[ $destination != /* ]]; then
         echo "Error: Config destination must be absolute: $destination" >&2
         exit 1
     fi
+
     # Normalize dot segments and the parent without following the final symlink.
     destination=$(realpath -ms -- "$destination")
     if [[ $destination == / ]]; then
         echo "Error: Refusing unsafe config destination: $destination" >&2
         exit 1
     fi
+
     destination="$(realpath -m -- "$(dirname -- "$destination")")/$(basename -- "$destination")"
     if [[ $destination == "$HOME" ||
           $DOTFILES_ROOT == "$destination" || $DOTFILES_ROOT == "$destination/"* ||
@@ -65,6 +73,7 @@ while IFS='|' read -r source_path destination method extra || [[ -n $source_path
         echo "Error: Refusing unsafe config destination: $destination" >&2
         exit 1
     fi
+
     case "$method" in
         symlink|copy) ;;
         merge)
@@ -74,12 +83,14 @@ while IFS='|' read -r source_path destination method extra || [[ -n $source_path
             fi ;;
         *) echo "Error: Unknown deployment method: $method" >&2; exit 1 ;;
     esac
+
     for previous in "${destinations[@]}"; do
         if [[ $destination == "$previous" || $destination == "$previous/"* || $previous == "$destination/"* ]]; then
             echo "Error: Overlapping config destinations: $previous and $destination" >&2
             exit 1
         fi
     done
+
     sources+=("$source_path") destinations+=("$destination") methods+=("$method")
     entries+=("$entry") app_names+=("$app_name")
 done <<< "$manifest_entries"
@@ -102,6 +113,7 @@ else
                 matched=true
             fi
         done
+
         if [[ $matched == false ]]; then
             echo "Error: Unknown config '$selector'. Run dot sync-config --list to list apps." >&2
             exit 2
@@ -112,9 +124,11 @@ fi
 for index in "${selected[@]}"; do
     destination=${destinations[index]}
     DEPLOY_PRIVILEGED=false
+
     case "$destination" in
         /etc/*|/usr/*|/boot/*|/var/*) DEPLOY_PRIVILEGED=true ;;
     esac
+
     if [[ ${methods[index]} == symlink ]]; then
         deploy_link "${sources[index]}" "$destination"
     else

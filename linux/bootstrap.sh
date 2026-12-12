@@ -6,6 +6,7 @@ SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 INSTALL_LAPTOP_POWER=false
 HOST_PROFILE=""
+
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --host)
@@ -13,6 +14,7 @@ while [[ $# -gt 0 ]]; do
                 echo "Error: Supply --host <profile> exactly once." >&2
                 exit 2
             fi
+
             HOST_PROFILE=$2
             shift 2
             ;;
@@ -37,11 +39,13 @@ if [[ -n $HOST_PROFILE ]]; then
         exit 1
     fi
 fi
+
 if [[ $INSTALL_LAPTOP_POWER == true ]]; then
     if [[ -z $HOST_PROFILE ]]; then
         echo "Error: --laptop-power requires --host <profile>." >&2
         exit 2
     fi
+
     # Reject invalid profiles before installing packages or deploying configs.
     source "$SCRIPT_DIR/_scripts/laptop-power/_profile.sh"
     load_laptop_profile "$SCRIPT_DIR" "$HOST_PROFILE"
