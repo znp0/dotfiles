@@ -23,14 +23,31 @@ linux/_scripts/setup/setup-shell.sh
 
 `configure-onlyoffice.sh` sets ONLYOFFICE's system title bar while preserving its other local settings. Close ONLYOFFICE before running it so the application does not overwrite the change on exit.
 
-`link-configs.sh` reads `apps.txt`, validates all entries, and skips existing symlinks that already point to the right source. Conflicting destinations are moved into timestamped `<destination>.dotfiles-backup.*` directories alongside the destination; the backup path is printed. Copy and merge operations prepare the replacement before backing up the original. Merge preserves unrelated files and skips configs whose supplied files already match. System destinations, including `/var/lib/noctalia-greeter`, are deployed with `sudo`.
+`link-configs.sh` reads `configs.toml` using Python 3.11+ (included in the package list), validates all entries, and skips existing symlinks that already point to the right source. Conflicting destinations are moved into timestamped `<destination>.dotfiles-backup.*` directories alongside the destination; the backup path is printed. Copy and merge operations prepare the replacement before backing up the original. Merge preserves unrelated files and skips configs whose supplied files already match. System destinations, including `/var/lib/noctalia-greeter`, are deployed with `sudo`.
 
-Use `dot sync-config` from any directory to run the same deployment. Pass app names to sync only those apps, or a source path from `apps.txt` to select a single entry. An app name such as `zsh` selects all its entries. Unknown names stop the command before any configs change.
+List apps that use all defaults under `defaults`, before any table headers. Use named tables only for apps with overrides. For each app without an explicit `source`, the script looks for a directory at `linux/<app>` and `shared/<app>`. Exactly one must exist; missing sources stop deployment, and ambiguous sources require an explicit repository-relative `source`. Define each app in either `defaults` or a named table, without repeating it in both.
+
+```toml
+defaults = ["kitty", "bat", "btop", "keyd", "niri", "noctalia", "nvim"]
+
+[mangohud]
+destination = "~/.config/MangoHud"
+
+[zed]
+files = ["settings.json", "keymap.json", "tasks.json"]
+```
+
+The default destination is `$XDG_CONFIG_HOME/<source basename>` or `~/.config/<source basename>`, and the default method is `symlink` (also supported: `copy` and `merge`). Use array tables such as `[[zsh]]` when an app needs multiple deployment entries. Explicit sources also support unusual paths, such as `linux/sushi/plugins-1`.
+
+The Zed entry above finds `shared/zed` and links only the three listed files into its config directory while leaving its other files alone. Each `files` path is relative to both the source and destination directories. Omit `files` to deploy the whole source.
+
+Use `dot sync-config` from any directory to run the same deployment. Pass app names to sync only those apps, or a source path from `configs.toml` (including a path expanded from `files`) to select a single entry. An app name such as `zsh` selects all its entries. Unknown names stop the command before any configs change.
 
 ```bash
 dot sync-config bat           # Install just the bat config.
 dot sync-config kitty zed     # Sync selected apps.
 dot sync-config linux/zsh/home # Sync one manifest entry.
+dot sync-config shared/zed/settings.json # Sync just Zed settings.
 dot sync-config --list        # List available apps.
 dot sync-config              # Sync all configs.
 ```

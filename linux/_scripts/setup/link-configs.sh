@@ -10,7 +10,7 @@ source "$SCRIPT_DIR/_deploy.sh"
 usage() {
     echo "Usage: dot sync-config [app_or_source_path ...]"
     echo "       dot sync-config --list"
-    echo "Without arguments, deploys all configs in linux/apps.txt."
+    echo "Without arguments, deploys all configs in linux/configs.toml."
     echo "Examples: dot sync-config bat; dot sync-config kitty zed; dot sync-config linux/zsh/home"
 }
 
@@ -29,6 +29,7 @@ for selector in "$@"; do
 done
 
 # Validate every entry before deploying any config.
+manifest_entries=$(python3 "$SCRIPT_DIR/_read-configs.py" "$SCRIPT_DIR/../../configs.toml")
 sources=() destinations=() methods=() entries=() app_names=()
 while IFS='|' read -r source_path destination method extra || [[ -n $source_path ]]; do
     [[ $source_path =~ ^[[:space:]]*(#|$) ]] && continue
@@ -81,7 +82,7 @@ while IFS='|' read -r source_path destination method extra || [[ -n $source_path
     done
     sources+=("$source_path") destinations+=("$destination") methods+=("$method")
     entries+=("$entry") app_names+=("$app_name")
-done < "$SCRIPT_DIR/../../apps.txt"
+done <<< "$manifest_entries"
 
 if [[ $LIST_ONLY == true ]]; then
     printf '%s\n' "${app_names[@]}" | sort -u

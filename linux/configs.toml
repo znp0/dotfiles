@@ -1,0 +1,34 @@
+# Config sources are found in linux/<app> or shared/<app>; set source if ambiguous.
+# The default destination is $XDG_CONFIG_HOME/<source directory name> (or ~/.config/<name>).
+# The default method is symlink; copy and merge are also supported.
+# Set files to deploy only those paths inside a source directory.
+
+defaults = ["kitty", "bat", "btop", "keyd", "niri", "noctalia", "nvim"]
+
+[mangohud]
+destination = "~/.config/MangoHud"
+
+[noctalia-greeter]
+destination = "/var/lib/noctalia-greeter"
+method = "copy"
+
+[plymouth-themes]
+destination = "/usr/share/plymouth/themes"
+method = "merge"
+
+[sushi]
+source = "linux/sushi/plugins-1"
+destination = "~/.local/share/sushi/plugins-1"
+files = ["onlyoffice.js", "onlyoffice-convert.mjs"]
+
+[[zsh]]
+source = "linux/zsh/etc"
+destination = "/etc/zsh"
+method = "copy"
+
+[[zsh]]
+source = "linux/zsh/home"
+destination = "~/.config/zsh"
+
+[zed]
+files = ["settings.json", "keymap.json", "tasks.json"]
